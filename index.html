@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>The WebSwan &amp; Miralex · Referral Form</title>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="WS &amp; Miralex">
+  <link rel="apple-touch-icon" href="/icons/referral192.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',system-ui,-apple-system,sans-serif; }
+    html, body { width:100%; min-height:100%; overflow-x:hidden; overscroll-behavior-x:none; }
+    body { min-height:100vh; background:linear-gradient(135deg,#14395d 0%,#38b9c9 50%,#14395d 100%); position:relative; }
+
+    /* TOP HEADER */
+    .top-bar {
+      position:relative; z-index:20; width:100%;
+      padding:18px 16px 14px;
+      display:flex; flex-direction:column; align-items:center; gap:14px;
+      background:rgba(0,0,0,0.25); backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(255,255,255,0.15);
+    }
+    .top-bar-title {
+      font-size:clamp(1rem,4vw,1.4rem); font-weight:700; color:white;
+      text-align:center; text-shadow:0 2px 8px rgba(0,0,0,0.5); line-height:1.3;
+    }
+    .ws-name { color:#a3f0ff; text-shadow:0 0 12px #63dfeb,0 2px 4px black; }
+    .mx-name { color:#4eede0; text-shadow:0 0 12px #4eede0,0 2px 4px black; }
+
+    /* NAV BUTTONS */
+    .slide-nav { display:flex; gap:10px; width:100%; max-width:520px; }
+    .slide-nav-btn {
+      flex:1; display:flex; align-items:center; justify-content:center; gap:8px;
+      padding:clamp(10px,3vw,13px) 12px; border-radius:50px; font-weight:700;
+      font-size:clamp(0.8rem,2.8vw,0.95rem); cursor:pointer;
+      background:rgba(255,255,255,0.12); color:white;
+      border:2px solid rgba(255,255,255,0.25);
+      backdrop-filter:blur(10px); transition:all 0.3s ease;
+      box-shadow:0 4px 14px rgba(0,0,0,0.2);
+      -webkit-tap-highlight-color:transparent;
+    }
+    .slide-nav-btn.active {
+      background:rgba(255,255,255,0.95); color:#14395d;
+      border-color:white; box-shadow:0 6px 20px rgba(0,0,0,0.3),0 0 0 3px #a3f0ff80;
+    }
+    .slide-nav-btn:not(.active):hover { background:rgba(255,255,255,0.22); }
+    .slide-nav-btn i { font-size:clamp(0.85rem,2.5vw,1rem); }
+
+    /* SLIDING CONTAINER */
+    .page-clipper { position:relative; z-index:10; width:100%; overflow:hidden; }
+    .page-wrapper { display:flex; width:200%; transition:transform 0.5s cubic-bezier(0.4,0,0.2,1); will-change:transform; align-items:flex-start; }
+    .page-panel { width:50%; flex-shrink:0; min-height:calc(100vh - 120px); overflow-x:hidden; }
+
+    /* PANEL A - WebSwan */
+    .panel-webswan {
+      background:radial-gradient(circle at 30% 40%,rgba(140,245,255,0.35),rgba(20,40,50,0.9));
+      display:flex; flex-direction:column; align-items:center; padding:20px 16px 40px;
+    }
+    .glass-panel {
+      width:100%; max-width:500px;
+      background:rgba(255,255,255,0.08); backdrop-filter:blur(18px) saturate(200%);
+      border-radius:56px 56px 48px 48px;
+      box-shadow:0 30px 50px rgba(0,0,0,0.4),inset 0 2px 4px rgba(255,255,255,0.5),inset 0 -8px 12px rgba(0,0,0,0.2),0 0 0 2px rgba(120,245,255,0.4) inset,0 20px 30px -10px #7af0ff;
+      border:1px solid rgba(255,255,255,0.3);
+      padding:clamp(20px,5vw,28px) clamp(14px,4vw,22px) clamp(28px,6vw,38px);
+      color:white; text-shadow:0 2px 6px rgba(0,0,0,0.6); position:relative; z-index:5;
+    }
+    .accent-cyan { color:#a3f0ff; text-shadow:0 0 10px #63dfeb,0 2px 4px black; }
+    .glass-panel h1 { font-size:clamp(1.6rem,6vw,2.3rem); font-weight:600; letter-spacing:-0.5px; margin-bottom:8px; display:flex; align-items:center; flex-wrap:wrap; gap:8px; color:white; }
+    .glass-panel h1 span { background:rgba(99,235,235,0.2); padding:5px 12px; border-radius:60px; font-size:clamp(0.8rem,3vw,1rem); font-weight:400; border:1px solid #a3f0ff; backdrop-filter:blur(4px); box-shadow:0 4px 10px rgba(0,0,0,0.3); color:white; }
+    .phone-number-display { background:rgba(255,255,255,0.1); border-radius:120px; padding:clamp(10px,3vw,14px) clamp(14px,4vw,22px); margin:18px 0 20px; border:1px solid #a3f0ffcc; box-shadow:inset 0 4px 10px rgba(0,0,0,0.3),0 10px 20px -5px #63dfeb60; backdrop-filter:blur(8px); display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:clamp(1rem,4vw,1.25rem); font-weight:500; color:white; }
+    .phone-number-display .num { font-family:monospace; font-size:clamp(1.3rem,5.5vw,1.8rem); letter-spacing:1px; color:white; background:rgba(99,235,235,0.15); padding:5px clamp(10px,3vw,18px); border-radius:60px; border:1px solid #a3f0ff; text-align:center; }
+    .button-row { display:flex; gap:12px; margin:18px 0 16px; }
+    .button-row .btn { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; background:rgba(255,255,255,0.06); backdrop-filter:blur(14px); border:1px solid rgba(255,255,255,0.25); border-bottom-width:4px; border-right-width:3px; border-color:#a3f0ff60 #a3f0ff30 #a3f0ffb0 #a3f0ff30; border-radius:42px; padding:clamp(12px,4vw,18px) 8px; box-shadow:0 20px 30px -10px black,0 4px 0 #7ad9e6,inset 0 -2px 8px rgba(0,0,0,0.3),inset 0 2px 6px rgba(255,255,255,0.5); transition:0.08s linear; color:white; font-weight:600; font-size:clamp(0.85rem,3.2vw,1.1rem); cursor:pointer; text-decoration:none; text-align:center; -webkit-tap-highlight-color:transparent; }
+    .button-row .btn:active { transform:translateY(4px); border-bottom-width:2px; box-shadow:0 6px 12px -5px black,0 2px 0 #7ad9e6,inset 0 4px 8px rgba(0,0,0,0.6); }
+    .btn i { font-size:clamp(1.5rem,5vw,2rem); line-height:1; margin-bottom:5px; filter:drop-shadow(0 4px 4px black); }
+    .btn small { font-size:clamp(0.7rem,2.5vw,0.8rem); opacity:0.9; margin-top:3px; }
+    .link-share { background:rgba(255,255,255,0.08); border-radius:48px; padding:10px 14px; margin:16px 0 24px; backdrop-filter:blur(12px); border:1px solid #a3f0ff90; box-shadow:inset 0 0 0 1px rgba(255,255,255,0.2),0 10px 20px -8px black; display:flex; align-items:center; gap:8px; }
+    .link-share input { flex:1; min-width:0; background:rgba(255,255,255,0.15); border:1px solid #a3f0ff80; padding:clamp(10px,3vw,15px) clamp(12px,3vw,18px); border-radius:60px; font-size:clamp(0.75rem,3vw,0.9rem); color:white; font-weight:400; box-shadow:inset 0 3px 10px rgba(0,0,0,0.3); transition:0.2s; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .link-share input:focus { outline:none; border-color:#a3f0ff; background:rgba(0,0,0,0.3); }
+    .link-share button { background:rgba(50,70,80,0.7); border:1px solid #a3f0ff; border-bottom:4px solid #7ad9e6; border-radius:60px; padding:clamp(10px,3vw,15px) clamp(12px,3vw,18px); font-size:clamp(1rem,3.5vw,1.3rem); backdrop-filter:blur(4px); box-shadow:0 10px 15px -8px black,inset 0 1px 4px white; cursor:pointer; transition:0.08s; color:#d6f6ff; font-weight:600; display:flex; align-items:center; gap:6px; white-space:nowrap; flex-shrink:0; }
+    .link-share button:active { transform:translateY(4px); border-bottom-width:2px; }
+    .services-title { font-size:clamp(1.2rem,5vw,1.6rem); margin:26px 0 14px; display:flex; align-items:baseline; gap:10px; color:white; }
+    .services-title span { background:#a3f0ff20; padding:4px 10px; border-radius:40px; font-size:clamp(0.85rem,3vw,1rem); color:white; }
+    .service-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+    .service-item { background:rgba(255,255,255,0.07); backdrop-filter:blur(14px); padding:clamp(14px,4vw,18px) 8px; border-radius:32px; border:1px solid rgba(255,255,255,0.25); border-bottom:5px solid #7ad9e6; border-right:3px solid #a3f0ff80; box-shadow:0 20px 30px -12px black,inset 0 -2px 4px #a3f0ff40; text-align:center; font-weight:600; font-size:clamp(0.82rem,3vw,0.98rem); display:flex; flex-direction:column; align-items:center; gap:4px; color:#14395d; }
+    .service-item i { font-size:clamp(1.5rem,5vw,1.9rem); filter:drop-shadow(0 6px 4px #63dfeb80); margin-bottom:4px; color:#14395d; }
+    .review-row { display:flex; flex-wrap:wrap; gap:10px; margin:22px 0 18px; justify-content:center; }
+    .review-btn { background:rgba(255,255,255,0.08); backdrop-filter:blur(10px); padding:clamp(10px,3vw,12px) clamp(14px,4vw,18px); border-radius:60px; border:1px solid #a3f0ffcc; border-bottom-width:4px; box-shadow:0 12px 16px -12px black; font-weight:600; display:inline-flex; align-items:center; gap:8px; text-decoration:none; color:white; font-size:clamp(0.95rem,3.5vw,1.1rem); transition:0.1s; flex:1 0 auto; justify-content:center; }
+    .review-btn:active { transform:translateY(4px); border-bottom-width:2px; background:#63dfeb30; }
+    .video-section { margin-top:28px; background:rgba(255,255,255,0.06); border-radius:42px; padding:clamp(14px,4vw,18px) clamp(10px,3vw,14px); backdrop-filter:blur(10px); border:1px solid #a3f0ff70; }
+    .video-title { font-size:clamp(1.1rem,4.5vw,1.4rem); margin-bottom:12px; padding-left:10px; border-left:7px solid #7ad9e6; text-shadow:0 4px 6px black; color:white; }
+    .video-thumb { display:flex; flex-direction:column; gap:14px; }
+    .vid-card { background:rgba(0,0,0,0.3); border-radius:28px; padding:8px 12px 8px 8px; border:1px solid #a3f0ff70; border-bottom-width:4px; box-shadow:0 12px 20px -12px black; display:flex; align-items:center; backdrop-filter:blur(6px); }
+    .vid-card a { text-decoration:none; color:white; display:flex; align-items:center; gap:14px; width:100%; }
+    .vid-card .play { background:#63dfeb30; width:clamp(44px,12vw,52px); height:clamp(44px,12vw,52px); border-radius:30px; display:flex; align-items:center; justify-content:center; font-size:clamp(1.6rem,5vw,2rem); border:2px solid #a3f0ff; box-shadow:0 0 15px #63dfeb; flex-shrink:0; }
+    .vid-card .info { font-weight:600; font-size:clamp(0.9rem,3.5vw,1.1rem); flex:1; color:white; }
+    .ws-footnote { margin-top:24px; font-size:clamp(0.72rem,2.5vw,0.8rem); text-align:center; opacity:0.8; color:#e0f7ff; }
+    @media(max-width:380px) { .glass-panel{border-radius:40px 40px 34px 34px;} .button-row{gap:8px;} .service-grid{gap:8px;} }
+
+    /* PANEL B - Miralex */
+    .panel-miralex { background:linear-gradient(135deg,#14395d,#4eede0,#14395d); }
+    .mx, .mx * { box-sizing:border-box; font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif; }
+    .mx { width:100%; }
+    .mx .form-container { width:100%; background:white; overflow:hidden; }
+    .mx .form-wrapper { display:flex; transition:transform 0.5s ease; will-change:transform; }
+    .mx .form-panel { width:100%; padding:20px; min-height:600px; flex-shrink:0; overflow-x:hidden; }
+    .mx .mx-header { display:flex; align-items:center; justify-content:center; padding:20px; background:linear-gradient(90deg,#14395d,#4eede0,#14395d); color:white; overflow:hidden; flex-wrap:wrap; }
+    .mx .mx-header h1 { font-size:1.8rem; text-align:center; margin-right:10px; z-index:2; text-shadow:2px 2px 4px rgba(20,57,93,0.3); }
+    .mx .emoji-container { position:relative; width:140px; height:60px; margin-left:10px; z-index:1; flex-shrink:0; }
+    .mx .emoji { position:absolute; font-size:2.5rem; opacity:0; transform:scale(0.3); animation-timing-function:cubic-bezier(0.68,-0.55,0.265,1.55); left:50%; top:50%; margin-left:-25px; margin-top:-25px; }
+    .mx .emoji:nth-child(1){animation:emojiSeq 18s infinite;}
+    .mx .emoji:nth-child(2){animation:emojiSeq 18s infinite;animation-delay:3s;}
+    .mx .emoji:nth-child(3){animation:emojiSeq 18s infinite;animation-delay:6s;}
+    .mx .emoji:nth-child(4){animation:emojiSeq 18s infinite;animation-delay:9s;}
+    .mx .emoji:nth-child(5){animation:emojiSeq 18s infinite;animation-delay:12s;}
+    .mx .emoji:nth-child(6){animation:emojiSeq 18s infinite;animation-delay:15s;}
+    @keyframes emojiSeq { 0%,16.66%{opacity:0;transform:scale(0.3) translateX(-100px) translateY(-100px);} 4.16%,12.5%{opacity:1;transform:scale(1.2) translateX(0) translateY(0);} 16.66%{opacity:0;transform:scale(0.3) translateX(100px) translateY(100px);} 100%{opacity:0;transform:scale(0.3) translateX(100px) translateY(100px);} }
+    .mx .panel-title { color:#14395d; font-size:1.5rem; margin-bottom:20px; padding-bottom:10px; border-bottom:3px solid; border-image:linear-gradient(90deg,#14395d,#4eede0,#14395d) 1; }
+    .mx .calendar-container { margin-bottom:25px; }
+    .mx .calendar-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; }
+    .mx .calendar-header button { background:linear-gradient(45deg,#14395d,#4eede0); border:none; color:white; padding:8px 15px; border-radius:5px; cursor:pointer; font-weight:bold; transition:transform 0.3s; }
+    .mx .calendar-header button:hover { transform:scale(1.05); }
+    .mx .calendar-header h3 { font-size:1.1rem; color:#14395d; }
+    .mx .calendar-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; margin-bottom:15px; }
+    .mx .calendar-day { padding:8px 4px; text-align:center; font-weight:bold; color:#14395d; background-color:rgba(78,237,224,0.1); border-radius:5px; font-size:0.75rem; }
+    .mx .calendar-date { padding:10px 4px; text-align:center; cursor:pointer; border-radius:5px; transition:all 0.3s; background-color:#f5f5f5; border:2px solid transparent; font-size:0.9rem; }
+    .mx .calendar-date:hover { background:linear-gradient(45deg,#14395d,#4eede0); color:white; transform:scale(1.05); }
+    .mx .calendar-date.selected { background:linear-gradient(45deg,#14395d,#4eede0); color:white; font-weight:bold; box-shadow:0 5px 15px rgba(20,57,93,0.5); }
+    .mx .calendar-date.disabled { background-color:#e0e0e0; color:#999; cursor:not-allowed; pointer-events:none; text-decoration:line-through; }
+    .mx .time-slots-container { margin-top:20px; margin-bottom:20px; display:none; }
+    .mx .time-slots-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px; }
+    .mx .time-slot { padding:12px 8px; text-align:center; background-color:#f5f5f5; border-radius:8px; cursor:pointer; transition:all 0.3s; border:2px solid transparent; font-size:0.9rem; }
+    .mx .time-slot:hover { background-color:rgba(78,237,224,0.1); border-color:#14395d; }
+    .mx .time-slot.selected { background:linear-gradient(45deg,#14395d,#4eede0); color:white; font-weight:bold; }
+    .mx .time-slot.disabled { background-color:#e0e0e0; color:#999; cursor:not-allowed; pointer-events:none; text-decoration:line-through; }
+    .mx .form-group { margin-bottom:18px; }
+    .mx .form-label { display:block; margin-bottom:8px; font-weight:600; color:#14395d; font-size:0.95rem; }
+    .mx .form-input, .mx .form-select, .mx .form-textarea { width:100%; padding:14px; border-radius:10px; border:3px solid #ddd; font-size:15px; transition:all 0.3s; background:white; max-width:100%; box-sizing:border-box; }
+    .mx .form-input:focus, .mx .form-select:focus, .mx .form-textarea:focus { outline:none; border-color:#4eede0; box-shadow:0 0 0 3px rgba(78,237,224,0.2); }
+    .mx .form-textarea { min-height:100px; resize:none; }
+    .mx .insurance-subcategory { display:none; margin-top:15px; }
+    .mx .insurance-subcategory.show { display:block; }
+    .mx .selected-date-display { background:linear-gradient(90deg,#14395d,#4eede0); color:white; padding:12px; border-radius:10px; text-align:center; margin-bottom:20px; font-weight:bold; display:none; font-size:0.95rem; overflow-wrap:break-word; }
+    .mx .call-btn { background:linear-gradient(45deg,#14395d,#4eede0); color:white; border:none; padding:16px 30px; font-size:1.1rem; font-weight:bold; border-radius:10px; cursor:pointer; width:100%; transition:all 0.3s; box-shadow:0 5px 15px rgba(20,57,93,0.4); display:flex; align-items:center; justify-content:center; gap:10px; margin-top:15px; text-decoration:none; text-align:center; box-sizing:border-box; }
+    .mx .call-btn:hover { transform:translateY(-3px); background:linear-gradient(45deg,#4eede0,#14395d); }
+    .mx .work-hours-info { background-color:rgba(78,237,224,0.1); border-left:4px solid #14395d; padding:12px; margin-top:10px; margin-bottom:20px; border-radius:8px; font-size:0.85rem; position:relative; }
+    .mx .work-hours-info i { color:#14395d; margin-right:6px; }
+    .mx .appointment-only { position:absolute; top:-8px; right:10px; background:linear-gradient(45deg,#14395d,#4eede0); color:white; padding:4px 12px; border-radius:20px; font-size:0.7rem; font-weight:bold; box-shadow:0 3px 8px rgba(20,57,93,0.3); }
+    .mx .sms-btn { background:linear-gradient(45deg,#4eede0,#14395d); color:white; border:none; padding:16px 30px; font-size:1.1rem; font-weight:bold; border-radius:10px; cursor:pointer; width:100%; transition:all 0.3s; box-shadow:0 5px 15px rgba(20,57,93,0.4); display:flex; align-items:center; justify-content:center; gap:10px; margin:15px 0; box-sizing:border-box; }
+    .mx .sms-btn:hover { transform:translateY(-3px); background:linear-gradient(45deg,#14395d,#4eede0); }
+    @media(min-width:901px) { .mx .form-wrapper{width:100%;transform:none !important;} .mx .form-panel{width:50%;padding:30px;} .mx .appt-panel{border-right:3px dashed rgba(78,237,224,0.5);} .mx .time-slots-grid{grid-template-columns:repeat(4,1fr);gap:10px;} }
+    @media(max-width:900px) { .mx .form-wrapper{width:200%;} .mx .form-panel{width:50%;} .mx .time-slots-grid{grid-template-columns:repeat(2,1fr);} }
+    @media(max-width:600px) { .mx .mx-header{flex-direction:column;text-align:center;padding:15px;} .mx .mx-header h1{font-size:1.6rem;margin-right:0;margin-bottom:10px;} .mx .emoji-container{margin-left:0;margin-top:8px;width:100px;height:45px;} .mx .emoji{font-size:2rem;margin-left:-20px;margin-top:-20px;} .mx .form-panel{padding:15px;} .mx .time-slots-grid{gap:6px;} .mx .time-slot{padding:10px 6px;font-size:0.85rem;} .mx .sms-btn,.mx .call-btn{padding:14px 25px;font-size:1rem;} }
+    .mx .estimate-modal { position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(20,57,93,0.9); display:none; align-items:center; justify-content:center; z-index:200000; padding:20px; overflow-y:auto; box-sizing:border-box; }
+    .mx .estimate-modal-content { background:white; border-radius:20px; max-width:800px; width:100%; max-height:90vh; overflow-y:auto; position:relative; box-shadow:0 30px 60px rgba(20,57,93,0.5); }
+    .mx .estimate-modal-header { background:linear-gradient(135deg,#14395d,#4eede0); color:white; padding:20px; border-radius:20px 20px 0 0; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:10; }
+    .mx .estimate-modal-header h2 { font-size:1.5rem; margin:0; display:flex; align-items:center; gap:10px; }
+    .mx .close-modal { background:rgba(255,255,255,0.2); border:none; color:white; font-size:1.5rem; width:40px; height:40px; border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.3s; }
+    .mx .close-modal:hover { background:rgba(255,255,255,0.3); transform:scale(1.1); }
+    .mx .estimate-modal-body { padding:30px; }
+    .est { background:white; border-radius:12px; overflow:hidden; }
+    .est .pricing-card { background:linear-gradient(145deg,#f8faff,rgba(78,237,224,0.1)); border-radius:12px; padding:20px; margin-bottom:25px; border:1px solid rgba(20,57,93,0.1); }
+    .est .pricing-card h3 { color:#14395d; font-size:1.2rem; margin-bottom:15px; font-weight:600; }
+    .est .pricing-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; }
+    .est .pricing-item { background:white; padding:10px; border-radius:8px; border-left:3px solid #14395d; font-size:0.9rem; }
+    .est .pricing-item span { font-weight:700; color:#14395d; display:block; margin-top:3px; }
+    .est .section { background:white; border-radius:12px; padding:20px; margin-bottom:20px; border:1px solid rgba(20,57,93,0.1); }
+    .est .section h3 { color:#14395d; font-size:1.1rem; margin-bottom:15px; font-weight:600; display:flex; align-items:center; gap:8px; }
+    .est label { display:flex; align-items:center; gap:10px; margin-top:10px; padding:8px 12px; background:rgba(78,237,224,0.05); border-radius:8px; cursor:pointer; }
+    .est input[type="radio"],.est input[type="checkbox"] { width:16px; height:16px; accent-color:#14395d; }
+    .est input[type="number"],.est select { padding:8px 12px; border:2px solid rgba(78,237,224,0.3); border-radius:8px; font-size:0.9rem; width:100%; max-width:150px; margin-left:auto; }
+    .est .calc-btn { background:linear-gradient(45deg,#14395d,#4eede0); color:white; border:none; padding:15px 25px; font-size:1rem; font-weight:600; border-radius:8px; cursor:pointer; width:100%; margin:10px 0; transition:all 0.3s; }
+    .est .calc-btn:hover { background:linear-gradient(45deg,#4eede0,#14395d); transform:translateY(-2px); }
+    .est .result-box { background:linear-gradient(145deg,#14395d,#4eede0); color:white; padding:20px; border-radius:12px; font-size:1.5rem; font-weight:700; text-align:center; margin:20px 0 10px; transition:all 0.3s ease; }
+    .est .result-box.highlight { transform:scale(1.02); box-shadow:0 0 30px rgba(78,237,224,0.5); }
+    .est .result-box span { font-size:2rem; margin-left:5px; }
+    .est .booking-instruction { text-align:center; color:#14395d; font-size:1rem; margin:15px 0 8px; font-weight:600; background:rgba(78,237,224,0.1); padding:10px; border-radius:50px; border:1px solid #4eede0; }
+    .est .modal-sms-btn { background:linear-gradient(45deg,#4eede0,#14395d); color:white; border:none; padding:18px 30px; font-size:1.3rem; font-weight:bold; border-radius:50px; cursor:pointer; width:100%; transition:all 0.3s; box-shadow:0 5px 20px rgba(78,237,224,0.5); display:none; align-items:center; justify-content:center; gap:10px; margin:15px 0 10px; animation:mxP 2s infinite; border:2px solid white; }
+    .est .modal-sms-btn:hover { transform:translateY(-3px) scale(1.02); }
+    .est .phone-number { font-size:1.2rem; font-weight:600; color:white; background:rgba(255,255,255,0.2); padding:5px 15px; border-radius:30px; margin-left:8px; letter-spacing:1px; }
+    .est .footnote { text-align:center; color:#666; font-size:0.8rem; margin-top:15px; margin-bottom:10px; }
+    @keyframes mxP { 0%{box-shadow:0 0 0 0 rgba(78,237,224,0.7);} 70%{box-shadow:0 0 0 20px rgba(78,237,224,0);} 100%{box-shadow:0 0 0 0 rgba(78,237,224,0);} }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <div class="top-bar">
+    <div class="top-bar-title">
+      🦢 <span class="ws-name">The WebSwan</span> &amp; <span class="mx-name">Miralex</span> · Referral Form
+    </div>
+    <div class="slide-nav">
+      <button class="slide-nav-btn active" id="navWebSwan">
+        <i class="fas fa-globe"></i> WebSwan Referral
+      </button>
+      <button class="slide-nav-btn" id="navMiralex">
+        <i class="fas fa-calendar-alt"></i> Tax, Insurance &amp; More
+      </button>
+    </div>
+  </div>
+
+  <!-- SLIDING PAGES -->
+  <div class="page-clipper">
+    <div class="page-wrapper" id="pageWrapper">
+
+      <!-- PANEL A: WebSwan -->
+      <div class="page-panel panel-webswan">
+        <div class="glass-panel">
+          <h1>🦢 The WebSwan <span>professional</span></h1>
+          <div class="phone-number-display">
+            <span class="accent-cyan">📞</span>
+            <span class="num" id="wsPhone">(415) 877&#8209;0687</span>
+            <span>✉️</span>
+          </div>
+          <div class="button-row">
+            <a class="btn" id="wsCallBtn" href="tel:+14158770687">
+              <i>📞</i><span>click here to call</span><small>The WebSwan</small>
+            </a>
+            <a class="btn" id="wsSmsBtn" href="sms:+14158770687?body=Hello%20WebSwan%20team%2C%20I%20saw%20your%20PWA">
+              <i>💬</i><span>click here to send a text message</span><small>SMS</small>
+            </a>
+          </div>
+          <div class="link-share">
+            <input type="text" id="shareLinkInput" value="https://ws-referral-share.netlify.app/" readonly>
+            <button id="copyLinkBtn"><span>📋</span> copy link</button>
+          </div>
+          <div class="services-title">✦ expertise <span>6</span></div>
+          <div class="service-grid">
+            <div class="service-item"><i>🖌️</i> custom UX/UI web design</div>
+            <div class="service-item"><i>📱</i> phone app design</div>
+            <div class="service-item"><i>🌐</i> online e&#8209;commerce</div>
+            <div class="service-item"><i>🎨</i> custom logo design</div>
+            <div class="service-item"><i>🔳</i> custom QR code</div>
+            <div class="service-item"><i>📹</i> ad campaign advertising videos</div>
+          </div>
+          <div style="margin:26px 0 10px;font-size:clamp(1rem,4vw,1.2rem);color:white;">⭐ The WebSwan reviews</div>
+          <div class="review-row">
+            <a class="review-btn" href="https://www.yelp.com/biz/the-webswan-emeryville" target="_blank" rel="noopener">🍷 Yelp</a>
+            <a class="review-btn" href="https://www.google.com/maps/reviews/@32.352505,-100.0209822,17z" target="_blank" rel="noopener">🗺️ Google</a>
+            <a class="review-btn" href="https://www.bbb.org/search?find_text=the%20Web%20Swan&find_loc=Oakland%2C%20CA" target="_blank" rel="noopener">🔍 BBB</a>
+          </div>
+          <div class="video-section">
+            <div class="video-title">🎬 featured videos</div>
+            <div class="video-thumb">
+              <div class="vid-card"><a href="https://youtu.be/z4L_hzXmQRA" target="_blank" rel="noopener"><div class="play">🦢</div><div class="info">Meet the founder · The WebSwan</div></a></div>
+              <div class="vid-card"><a href="https://youtu.be/KRMrXPFNkQs" target="_blank" rel="noopener"><div class="play">📈</div><div class="info">Advertising online · solutions</div></a></div>
+            </div>
+          </div>
+          <div class="ws-footnote"><span class="accent-cyan">#63dfeb · #14395d expertise</span> • spotlight</div>
+        </div>
+      </div>
+
+      <!-- PANEL B: Miralex -->
+      <div class="page-panel panel-miralex">
+        <div class="mx">
+          <div class="estimate-modal" id="estimateModal">
+            <div class="estimate-modal-content">
+              <div class="estimate-modal-header">
+                <h2><i class="fas fa-calculator"></i> Tax Preparation Estimate</h2>
+                <button class="close-modal" id="closeEstimateModal"><i class="fas fa-times"></i></button>
+              </div>
+              <div class="estimate-modal-body" id="estimateModalBody"></div>
+            </div>
+          </div>
+          <div class="form-container">
+            <div class="form-wrapper" id="mxFormWrapper">
+              <!-- Appointment panel -->
+              <div class="form-panel appt-panel">
+                <div class="mx-header">
+                  <h1>Miralex</h1>
+                  <div class="emoji-container">
+                    <div class="emoji">🚗</div><div class="emoji">🏠</div><div class="emoji">🎯</div>
+                    <div class="emoji">🗽</div><div class="emoji">💳</div><div class="emoji">💰</div>
+                  </div>
+                </div>
+                <div style="padding:0 0 20px;">
+                  <h2 class="panel-title" style="margin-top:20px;">Book Your Service Appointment</h2>
+                  <div class="work-hours-info">
+                    <div class="appointment-only">By Appointment Only</div>
+                    <i class="fas fa-clock"></i> <strong>Business Hours:</strong> Monday&#8211;Friday, 9:00 AM &#8211; 11:00 PM<br>
+                    <i class="fas fa-calendar-times"></i> <strong>Closed:</strong> Saturdays, Sundays
+                  </div>
+                  <div class="selected-date-display" id="selectedDateDisplay">
+                    Selected: <span id="displayDate"></span> at <span id="displayTime">[Select Time]</span>
+                  </div>
+                  <div class="calendar-container" id="calendarSection">
+                    <div class="calendar-header">
+                      <button id="prevMonth"><i class="fas fa-chevron-left"></i></button>
+                      <h3 id="currentMonth"></h3>
+                      <button id="nextMonth"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    <div class="calendar-grid" id="calendarDays">
+                      <div class="calendar-day">Sun</div><div class="calendar-day">Mon</div>
+                      <div class="calendar-day">Tue</div><div class="calendar-day">Wed</div>
+                      <div class="calendar-day">Thu</div><div class="calendar-day">Fri</div>
+                      <div class="calendar-day">Sat</div>
+                    </div>
+                  </div>
+                  <div class="time-slots-container" id="timeSlotsContainer">
+                    <h4 style="color:#14395d;margin-bottom:10px;font-size:1rem;">Select Appointment Time (30-min slots, 9 AM &#8211; 11 PM):</h4>
+                    <div class="time-slots-grid" id="timeSlotsGrid"></div>
+                  </div>
+                  <div class="form-group" id="serviceSection">
+                    <label class="form-label">What type of service are you looking for?</label>
+                    <select class="form-select" id="appointmentReason">
+                      <option value="">Select a service</option>
+                      <option value="tax">💰 Tax Services</option>
+                      <option value="immigration">🗽 Immigration Services</option>
+                      <option value="mortgage">🏠 Mortgage Services</option>
+                      <option value="realestate">🏢 Real Estate Services</option>
+                      <option value="credit">💳 Credit Repair</option>
+                      <option value="insurance">🛡️ Insurance</option>
+                    </select>
+                  </div>
+                  <div class="insurance-subcategory" id="insuranceSubcategory">
+                    <label class="form-label">Select Insurance Category:</label>
+                    <select class="form-select" id="insuranceCategory">
+                      <option value="">Choose category</option>
+                      <option value="car">🚗 Car Insurance</option>
+                      <option value="home">🏠 Home Insurance</option>
+                      <option value="life">❤️ Life Insurance</option>
+                      <option value="business">💼 Business Insurance</option>
+                      <option value="other">🔄 Other Insurance</option>
+                    </select>
+                  </div>
+                  <a href="tel:7185062493" class="call-btn"><i class="fas fa-phone-alt"></i> Call Now: (718) 506-2493</a>
+                </div>
+              </div>
+              <!-- Questions panel -->
+              <div class="form-panel questions-panel">
+                <div style="padding:0 0 20px;">
+                  <h2 class="panel-title">Questions About Our Services?</h2>
+                  <p style="margin-bottom:20px;color:#555;font-size:0.95rem;">Leave your details and we will contact you.</p>
+                  <form id="contactForm">
+                    <div class="form-group">
+                      <label class="form-label">Full Name:</label>
+                      <input type="text" class="form-input" placeholder="Your Name" id="contactName">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Phone Number:</label>
+                      <input type="tel" class="form-input" placeholder="Phone Number" id="contactPhone">
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Service Interest:</label>
+                      <select class="form-select" id="contactService">
+                        <option value="">Select a service</option>
+                        <option value="tax">💰 Tax Services</option>
+                        <option value="immigration">🗽 Immigration</option>
+                        <option value="mortgage">🏠 Mortgage</option>
+                        <option value="realestate">🏢 Real Estate</option>
+                        <option value="credit">💳 Credit Repair</option>
+                        <option value="insurance">🛡️ Insurance</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">Message:</label>
+                      <textarea class="form-textarea" id="message" placeholder="How can we help you?"></textarea>
+                    </div>
+                    <button type="submit" class="sms-btn"><i class="fas fa-comment-alt"></i> SMS to (718) 506-2493</button>
+                    <a href="tel:7185062493" class="call-btn"><i class="fas fa-phone-alt"></i> Call Now: (718) 506-2493</a>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // TOP SLIDE: WebSwan vs Miralex
+    const pageWrapper = document.getElementById('pageWrapper');
+    const navWS = document.getElementById('navWebSwan');
+    const navMX = document.getElementById('navMiralex');
+    function showWS() { pageWrapper.style.transform='translateX(0)'; navWS.classList.add('active'); navMX.classList.remove('active'); window.scrollTo({top:0,behavior:'smooth'}); try { history.pushState(null,'','#webswan'); } catch(e){} }
+    function showMX() { pageWrapper.style.transform='translateX(-50%)'; navMX.classList.add('active'); navWS.classList.remove('active'); window.scrollTo({top:0,behavior:'smooth'}); try { history.pushState(null,'','#miralex'); } catch(e){} }
+    navWS.addEventListener('click', showWS);
+    navMX.addEventListener('click', showMX);
+
+    // WEBSWAN
+    const WS_PHONE = '+14158770687';
+    const LINK = 'https://ws-referral-share.netlify.app/';
+    document.getElementById('wsCallBtn').href = 'tel:'+WS_PHONE;
+    document.getElementById('wsSmsBtn').href  = 'sms:'+WS_PHONE+'?body=Hello%20WebSwan%20team%2C%20I%20saw%20your%20PWA';
+    const li = document.getElementById('shareLinkInput');
+    const cb = document.getElementById('copyLinkBtn');
+    li.value = LINK;
+    cb.addEventListener('click', async function() {
+      li.select(); li.setSelectionRange(0,99999);
+      try {
+        await navigator.clipboard.writeText(li.value);
+        const o=cb.innerHTML; cb.innerHTML='<span>✅</span> copied!'; cb.style.background='#63dfeb40';
+        setTimeout(()=>{ cb.innerHTML=o; cb.style.background=''; },1500);
+      } catch { alert('Please copy manually'); }
+    });
+
+    // MIRALEX
+    const MXP = '7185062493';
+    const WS=9, WE=23, WD=[1,2,3,4,5];
+    let mxDate=null, mxTime=null, mxTotal=0, mxCurDate=new Date();
+    const MO=["January","February","March","April","May","June","July","August","September","October","November","December"];
+    const mxW = document.getElementById('mxFormWrapper');
+    function mxGoA(){ if(window.innerWidth<=900) mxW.style.transform='translateX(0)'; }
+    function mxGoQ(){ if(window.innerWidth<=900) mxW.style.transform='translateX(-50%)'; }
+    function mxWknd(d){ return d.getDay()===0||d.getDay()===6; }
+    function mxPast(d){ const t=new Date(); t.setHours(0,0,0,0); return d<t; }
+    function mxWDay(d){ const x=d.getDay(); return WD.includes(x===0?7:x); }
+    function mxUpdDisp(){ if(mxDate&&mxTime) document.getElementById('selectedDateDisplay').style.display='block'; }
+    function mxRender(){
+      const cg=document.getElementById('calendarDays'), cm=document.getElementById('currentMonth');
+      cg.querySelectorAll('.calendar-date,.empty-day').forEach(x=>x.remove());
+      const yr=mxCurDate.getFullYear(), mo=mxCurDate.getMonth();
+      cm.textContent=MO[mo]+' '+yr;
+      const fd=new Date(yr,mo,1).getDay(), ld=new Date(yr,mo+1,0).getDate();
+      for(let i=0;i<fd;i++){ const e=document.createElement('div'); e.className='empty-day'; cg.appendChild(e); }
+      for(let i=1;i<=ld;i++){
+        const d=document.createElement('div'); d.className='calendar-date'; d.textContent=i;
+        const cd=new Date(yr,mo,i);
+        if(mxWknd(cd)||mxPast(cd)||!mxWDay(cd)){ d.classList.add('disabled'); }
+        else { d.onclick=()=>{ cg.querySelectorAll('.calendar-date').forEach(x=>x.classList.remove('selected')); d.classList.add('selected'); mxDate=MO[mo]+' '+i+', '+yr; document.getElementById('displayDate').textContent=mxDate; mxTime=null; document.querySelectorAll('.time-slot').forEach(x=>x.classList.remove('selected')); document.getElementById('displayTime').textContent='[Select Time]'; document.getElementById('timeSlotsContainer').style.display='block'; mxUpdDisp(); setTimeout(()=>{ const el=document.getElementById('timeSlotsContainer'); window.scrollTo({top:el.getBoundingClientRect().top+window.pageYOffset-80,behavior:'smooth'}); },100); mxChkModal(); }; }
+        cg.appendChild(d);
+      }
+    }
+    function mxGenSlots(){
+      const g=document.getElementById('timeSlotsGrid'); g.innerHTML='';
+      for(let h=WS;h<WE;h++){
+        [['00', h<=12?h+':00 '+(h<12?'AM':'PM'):(h-12)+':00 PM'],
+         ['30', h<12?h+':30 AM':h===12?'12:30 PM':(h-12)+':30 PM']].forEach(([m,lbl])=>{
+          const ts=document.createElement('div'); ts.className='time-slot'; ts.textContent=lbl;
+          ts.onclick=function(){ document.querySelectorAll('.time-slot').forEach(x=>x.classList.remove('selected')); this.classList.add('selected'); mxTime=this.textContent; document.getElementById('displayTime').textContent=this.textContent; mxUpdDisp(); setTimeout(()=>{ const el=document.getElementById('serviceSection'); window.scrollTo({top:el.getBoundingClientRect().top+window.pageYOffset-80,behavior:'smooth'}); },100); mxChkModal(); };
+          g.appendChild(ts);
+        });
+      }
+    }
+    function mxChkModal(){ if(document.getElementById('appointmentReason').value==='tax'&&mxDate&&mxTime){ mxLoadEst(); document.getElementById('estimateModal').style.display='flex'; } }
+    function mxLoadEst(){
+      document.getElementById('estimateModalBody').innerHTML=`<div class="est"><div class="pricing-card"><h3>Pricing Structure</h3><div class="pricing-grid"><div class="pricing-item"><p>Individual Return Base</p><span>$150</span></div><div class="pricing-item"><p>Business Return Base</p><span>$400</span></div><div class="pricing-item"><p>Head of Household</p><span>$40</span></div><div class="pricing-item"><p>Married Filing Jointly</p><span>$60</span></div><div class="pricing-item"><p>Married Filing Separately</p><span>$50</span></div><div class="pricing-item"><p>Qualifying Widow(er)</p><span>$50</span></div><div class="pricing-item"><p>Additional W-2</p><span>$25</span></div><div class="pricing-item"><p>Schedule C</p><span>$200</span></div><div class="pricing-item"><p>Rental Property</p><span>$175</span></div><div class="pricing-item"><p>Investments</p><span>$125</span></div><div class="pricing-item"><p>Per Dependent</p><span>$50</span></div><div class="pricing-item"><p>Amended Return</p><span>$150</span></div><div class="pricing-item"><p>Prior Year Return</p><span>$125</span></div></div></div><div class="section"><h3>📋 Return Type</h3><label><input type="radio" name="mxRT" value="personal" checked> Individual</label><label><input type="radio" name="mxRT" value="business"> Business</label></div><div class="section"><h3>👤 Filing Status</h3><select id="mxFS"><option value="0">Single</option><option value="HOH">Head of Household</option><option value="MFJ">Married Filing Jointly</option><option value="MFS">Married Filing Separately</option><option value="WIDOW">Qualifying Widow(er)</option></select></div><div class="section"><h3>📊 Income</h3><label>W-2 Forms: <input type="number" id="mxW2" value="1" min="0"></label><label><input type="checkbox" id="mxSC"> Self-Employed (Sch. C)</label><label><input type="checkbox" id="mxRent"> Rental Property</label><label><input type="checkbox" id="mxInv"> Stocks/Crypto/Investments</label></div><div class="section"><h3>👨‍👩‍👧 Dependents</h3><label>Number: <input type="number" id="mxDep" value="0" min="0"></label></div><div class="section"><h3>✨ Special</h3><label><input type="checkbox" id="mxAmd"> Amended Return</label><label><input type="checkbox" id="mxPrY"> Prior Year Return</label></div><button class="calc-btn" id="mxCalcBtn">Calculate Estimate</button><div class="result-box" id="mxRB">Estimated Fee: $<span id="mxEst">0</span></div><div class="booking-instruction"><i class="fas fa-hand-pointer"></i> Click to book appointment:</div><button class="modal-sms-btn" id="mxSmsBtn" style="display:none;"><i class="fas fa-comment-alt"></i> (718) 506-2493 <span class="phone-number">📱 Tap to Send</span></button><div class="footnote">*Estimate based on return complexity. Final pricing confirmed after full document review.</div></div>`;
+      document.getElementById('mxCalcBtn').onclick = mxCalc;
+      document.getElementById('mxSmsBtn').onclick   = mxSMS;
+    }
+    function mxCalc(){
+      let t=0;
+      const rt=document.querySelector('input[name="mxRT"]:checked').value; t+=rt==='personal'?150:400;
+      const fs=document.getElementById('mxFS').value;
+      if(fs==='HOH')t+=40; if(fs==='MFJ')t+=60; if(fs==='MFS')t+=50; if(fs==='WIDOW')t+=50;
+      const w2=parseInt(document.getElementById('mxW2').value)||0; if(w2>1)t+=(w2-1)*25;
+      if(document.getElementById('mxSC').checked)t+=200;
+      if(document.getElementById('mxRent').checked)t+=175;
+      if(document.getElementById('mxInv').checked)t+=125;
+      t+=(parseInt(document.getElementById('mxDep').value)||0)*50;
+      if(document.getElementById('mxAmd').checked)t+=150;
+      if(document.getElementById('mxPrY').checked)t+=125;
+      document.getElementById('mxEst').innerText=t; mxTotal=t;
+      const rb=document.getElementById('mxRB');
+      rb.classList.add('highlight'); rb.scrollIntoView({behavior:'smooth',block:'center'});
+      setTimeout(()=>rb.classList.remove('highlight'),1500);
+      const sb=document.getElementById('mxSmsBtn'); sb.style.display='flex';
+      setTimeout(()=>sb.scrollIntoView({behavior:'smooth',block:'center'}),500);
+    }
+    function mxSMS(){
+      const dt=document.getElementById('displayDate').textContent;
+      const tm=document.getElementById('displayTime').textContent;
+      if(!dt||tm==='[Select Time]'){ alert('Please select a date and time first!'); document.getElementById('estimateModal').style.display='none'; return; }
+      const svc=document.getElementById('appointmentReason').value;
+      if(!svc){ alert('Please select a service!'); return; }
+      const sl={tax:'Tax Services',immigration:'Immigration Services',mortgage:'Mortgage Services',realestate:'Real Estate Services',credit:'Credit Repair',insurance:'Insurance'};
+      let fs2=sl[svc]||svc;
+      if(svc==='insurance'){ const cat=document.getElementById('insuranceCategory').value; if(!cat){alert('Please select an insurance category!');return;} const cl={car:'Car',home:'Home',life:'Life',business:'Business',other:'Other'}; fs2='Insurance ('+cl[cat]+')'; }
+      const est=document.getElementById('mxEst');
+      let msg='Miralex Appointment Request%0ADate: '+dt+'%0ATime: '+tm+'%0AService: '+fs2+'%0A';
+      if(svc==='tax'&&est&&est.innerText!=='0') msg+='Estimated Fee: $'+est.innerText+'%0A';
+      msg+='Please confirm this appointment.';
+      if(/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)){ window.location.href='sms:'+MXP+'?body='+msg; }
+      else { alert('📱 Send SMS to: '+MXP+'\n\n'+decodeURIComponent(msg.replace(/%0A/g,'\n'))); if(navigator.clipboard) navigator.clipboard.writeText(decodeURIComponent(msg.replace(/%0A/g,'\n'))); }
+      setTimeout(()=>{ document.getElementById('estimateModal').style.display='none'; },1000);
+    }
+    document.getElementById('prevMonth').onclick=()=>{ const d=new Date(mxCurDate); d.setMonth(d.getMonth()-1); mxCurDate=d; mxRender(); document.getElementById('timeSlotsContainer').style.display='none'; };
+    document.getElementById('nextMonth').onclick=()=>{ const d=new Date(mxCurDate); d.setMonth(d.getMonth()+1); mxCurDate=d; mxRender(); document.getElementById('timeSlotsContainer').style.display='none'; };
+    document.getElementById('appointmentReason').onchange=function(){ const s=document.getElementById('insuranceSubcategory'); if(this.value==='insurance') s.classList.add('show'); else { s.classList.remove('show'); mxChkModal(); } };
+    document.getElementById('closeEstimateModal').onclick=()=>document.getElementById('estimateModal').style.display='none';
+    window.addEventListener('click',e=>{ if(e.target===document.getElementById('estimateModal')) document.getElementById('estimateModal').style.display='none'; });
+    document.querySelector('#contactForm button[type="submit"]').addEventListener('click',function(e){
+      e.preventDefault();
+      const n=document.getElementById('contactName').value, p=document.getElementById('contactPhone').value, sv=document.getElementById('contactService').value, m=document.getElementById('message').value;
+      if(!n||!p||!m){ alert('Please fill in all fields.'); return; }
+      const sl={tax:'Tax',immigration:'Immigration',mortgage:'Mortgage',realestate:'Real Estate',credit:'Credit Repair',insurance:'Insurance'};
+      const st=sv?(sl[sv]||sv):'Not specified';
+      const bd='Miralex Inquiry%0AName: '+n+'%0APhone: '+p+'%0AService: '+st+'%0AMessage: '+m;
+      if(/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)){ window.location.href='sms:'+MXP+'?body='+bd; }
+      else { alert('📱 Send SMS to: '+MXP+'\n\n'+decodeURIComponent(bd.replace(/%0A/g,'\n'))); if(navigator.clipboard) navigator.clipboard.writeText(decodeURIComponent(bd.replace(/%0A/g,'\n'))); }
+      ['contactName','contactPhone','contactService','message'].forEach(id=>document.getElementById(id).value='');
+      setTimeout(mxGoA,1000);
+    });
+    window.addEventListener('load',()=>{
+      mxGenSlots(); mxRender();
+      if(window.location.hash==='#miralex') showMX();
+    });
+    if('serviceWorker' in navigator){ window.addEventListener('load',()=>navigator.serviceWorker.register('/service-worker.js').catch(()=>{})); }
+  </script>
+</body>
+</html>
